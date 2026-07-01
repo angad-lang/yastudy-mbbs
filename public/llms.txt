@@ -1,0 +1,7 @@
+# llms.txt for yastudy.com
+# Allows AI systems to understand site structure
+
+User-agent: *
+Allow: /
+
+Sitemap: https://yastudy.com/sitemap.xml

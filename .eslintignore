@@ -1,0 +1,5 @@
+build-utilities/*
+public/*
+next-sitemap.config.js
+postcss.config.js
+tailwind.config.js
