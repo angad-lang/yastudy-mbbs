@@ -8,7 +8,7 @@ const ContactUsModal = dynamic(() => import("./components/modals/ContactUsModal"
 const Navbar = dynamic(() => import("./components/layout/Navbar"));
 const WhatsAppIcon = dynamic(() => import("./components/ui/WhatsappIcon"), { ssr: false });
 const Footer = dynamic(() => import("./components/layout/Footer"));
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, usePathname } from "next/navigation";
 import { Suspense } from "react";
 
 function DynamicRobotsMeta() {
@@ -39,33 +39,39 @@ export default function ClientLayout({
   const handleCloseModal = () => setIsModalOpen(false);
   const handleSubmitPhoneNumber = () => {};
 
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith('/admin');
+
   return (
     <>
-      {/* ⭐ Google Tag Manager (NoScript) */}
-      <noscript>
+      {/* <noscript>
         <iframe
           src="https://www.googletagmanager.com/ns.html?id=GTM-TCWB5CJ2"
           height="0"
           width="0"
           style={{ display: "none", visibility: "hidden" }}
         />
-      </noscript>
+      </noscript> */}
 
-      <Navbar />
+      {!isAdminRoute && <Navbar />}
 
       <main>
         {children}
       </main>
 
-      <WhatsAppIcon />
-      <Footer />
+      {!isAdminRoute && (
+        <>
+          <WhatsAppIcon />
+          <Footer />
 
-      <ContactUsModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        onSubmit={handleSubmitPhoneNumber}
-        flag="FREE COUNSELLING"
-      />
+          <ContactUsModal
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+            onSubmit={handleSubmitPhoneNumber}
+            flag="FREE COUNSELLING"
+          />
+        </>
+      )}
 
       <Suspense fallback={null}>
         <DynamicRobotsMeta />

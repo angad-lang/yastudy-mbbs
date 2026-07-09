@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// User / Admin Authentication
+// ==========================================
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// Page-Builder CMS Schema
+// ==========================================
+model Page {
+  id              String   @id @default(cuid())
+  fullPath        String   @unique
+  parentPath      String?
+  title           String
+  slug            String
+  pageType        String   @default("LandingPage")
+  seoTitle        String?
+  seoDescription  String?
+  contentBlocks   Json?
+  isPublished     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([fullPath])
+  @@index([parentPath])
+}
